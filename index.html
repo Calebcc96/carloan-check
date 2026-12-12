@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car Loan Interest Deduction Checker: Was My Car Assembled in the US? (Free VIN Check)</title>
+<meta name="description" content="Free VIN check for the car loan interest deduction (up to $10,000, 2025 to 2028). See where your car had final assembly, whether it meets the weight rule, and estimate your deduction with the income phase-out.">
+<link rel="canonical" href="https://calebcc96.github.io/carloan-check/">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Car Loan Interest Deduction Checker","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free VIN lookup that shows a vehicle's plant of manufacture and estimates the US car loan interest deduction."}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="./">Car Loan Deduction Check</a><nav><a href="us-assembly.html">US assembly guide</a><a href="form-1098-vli.html">Form 1098-VLI</a></nav></div></header>
+<main class="wrap">
+<h1>Does my car qualify for the car loan interest deduction?</h1>
+<p class="lede">Type your VIN. In a few seconds you'll see where the car had final assembly, whether it passes the weight rule, and roughly how much you can deduct. Free, no sign-up.</p>
+
+<div class="card">
+  <form id="vinForm" autocomplete="off">
+    <label for="vin">Vehicle Identification Number (VIN)</label>
+    <input id="vin" type="text" maxlength="17" placeholder="17 characters, e.g. 1FTFW1E50PFA12345" inputmode="text" spellcheck="false">
+    <p class="hint">Find it on your loan contract, insurance card, registration, or the driver's side bottom corner of the windshield.</p>
+    <button id="go" type="submit">Check my VIN</button>
+  </form>
+  <div id="out" aria-live="polite"></div>
+</div>
+
+<div class="card" id="rulesCard">
+  <h2 style="margin-top:0">The other rules (tick what's true)</h2>
+  <p class="muted" style="margin-top:0">A VIN can only answer the vehicle questions. These are about you and your loan.</p>
+  <div class="checks" id="checks">
+    <label><input type="checkbox" data-k="new"> <span>I bought it <b>new</b>. The original use started with me (not a used car, not one titled to someone else first).</span></label>
+    <label><input type="checkbox" data-k="date"> <span>The loan was taken out <b>after December 31, 2024</b>.</span></label>
+    <label><input type="checkbox" data-k="lien"> <span>The loan is <b>secured by a lien</b> on the vehicle (a normal auto loan, not a personal loan or credit card).</span></label>
+    <label><input type="checkbox" data-k="personal"> <span>When I took the loan, I expected to use the car <b>more than 50% for personal use</b>.</span></label>
+    <label><input type="checkbox" data-k="lease"> <span>It is a purchase, <b>not a lease</b>.</span></label>
+    <label><input type="checkbox" data-k="related"> <span>The lender is <b>not a family member or my own business</b>.</span></label>
+  </div>
+  <div id="checksOut"></div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Estimate your deduction</h2>
+  <div class="row">
+    <div><label for="interest">Interest you paid this year ($)</label><input id="interest" type="number" min="0" step="1" placeholder="e.g. 3200"><p class="hint">For 2026 and later, lenders send <a href="form-1098-vli.html">Form 1098-VLI</a> (Box 1) by January 31.</p></div>
+    <div><label for="status">Filing status</label><select id="status"><option value="single">Single, head of household, or married filing separately</option><option value="joint">Married filing jointly</option></select></div>
+  </div>
+  <div class="row">
+    <div><label for="magi">Modified adjusted gross income ($)</label><input id="magi" type="number" min="0" step="100" placeholder="e.g. 85000"><p class="hint">For most people this is the AGI on Form 1040.</p></div>
+    <div><label for="bracket">Your top tax bracket</label><select id="bracket"><option>10</option><option selected>12</option><option>22</option><option>24</option><option>32</option><option>35</option><option>37</option></select></div>
+  </div>
+  <div id="calcOut" style="margin-top:14px"></div>
+</div>
+
+<div class="card support"><p style="margin:0">Did this save you time? This site is free and run by one person.</p><a href="#" rel="noopener">Support</a></div>
+
+<h2>How the deduction works, in plain words</h2>
+<ul>
+  <li><b>Who:</b> anyone with a qualifying loan, whether you itemize or take the standard deduction. You claim it on Schedule 1-A of Form 1040 and must write the VIN there.</li>
+  <li><b>How much:</b> the interest you paid in the year, up to <b>$10,000</b> per return (a joint return also gets $10,000 total).</li>
+  <li><b>Income limit:</b> the cap drops by $200 for every $1,000 (or part of $1,000) your income is over $100,000, or $200,000 if married filing jointly. It reaches zero at $150,000 and $250,000.</li>
+  <li><b>Which vehicles:</b> new cars, minivans, vans, SUVs, pickups and road motorcycles with a gross vehicle weight rating under 14,000 lb and <b>final assembly in the United States</b>.</li>
+  <li><b>Which years:</b> tax years 2025 through 2028.</li>
+  <li><b>Refinancing:</b> still counts if the new loan is secured by the car and isn't bigger than the balance it replaced. Cash-out amounts and rolled-in negative equity from a trade-in don't count.</li>
+</ul>
+<p class="note">Final assembly is judged per vehicle, not per model. The same model can be built in the US and abroad, so always check your own VIN. The IRS lets you rely on the plant shown by the VIN or on the "final assembly point" on the window sticker. <a href="us-assembly.html">More on that here.</a></p>
+
+<h2>Common questions</h2>
+<h3>The checker says the plant is unknown. What now?</h3>
+<p>Some makers don't publish plant details to NHTSA for every model. Check the window sticker (Monroney label) for "Final Assembly Point", ask the dealer, or look at the "Box 7" checkbox on your Form 1098-VLI, where the lender marks US final assembly.</p>
+<h3>My brand is foreign. Can it still qualify?</h3>
+<p>Yes. What counts is where your specific car was assembled, not the brand. Many Toyota, Honda, Hyundai, BMW, Mercedes and others are built in US plants, and some American-brand models are built in Mexico or Canada.</p>
+<h3>Is a used car eligible?</h3>
+<p>No. The original use has to start with you. A dealer demo that was never titled can still count as new.</p>
+<h3>Do you store my VIN?</h3>
+<p>No. Your browser sends the VIN straight to the free public decoder run by the US National Highway Traffic Safety Administration (NHTSA). This site has no server and keeps nothing. See the <a href="privacy.html">privacy note</a>.</p>
+
+<p class="note">This is a free information tool, not tax advice, and it is not affiliated with the IRS or NHTSA. Rules come from IRS guidance and final regulations published September 2026. For your own return, confirm with tax software or a tax professional. Sources: <a href="https://www.irs.gov/pub/irs-pdf/p6126.pdf" rel="noopener">IRS Publication 6126</a>, <a href="https://www.federalregister.gov/documents/2026/09/08/2026-18219/car-loan-interest-deduction" rel="noopener">Final regulations (Federal Register, Sept 8, 2026)</a>, <a href="https://vpic.nhtsa.dot.gov/decoder/" rel="noopener">NHTSA VIN decoder</a>.</p>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Car Loan Deduction Check · <a href="privacy.html">Privacy</a> · <a href="us-assembly.html">US assembly guide</a> · <a href="form-1098-vli.html">Form 1098-VLI explained</a><br>Not affiliated with the IRS or NHTSA. Not tax advice.</div></footer>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  var vehicleOK = null; // true / false / null(unknown)
+
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+  // ISO 3779 check digit (North American VINs)
+  function checkDigitOK(v){
+    var map={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,J:1,K:2,L:3,M:4,N:5,P:7,R:9,S:2,T:3,U:4,V:5,W:6,X:7,Y:8,Z:9};
+    var w=[8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2], sum=0;
+    for(var i=0;i<17;i++){var c=v[i];var n=/[0-9]/.test(c)?+c:map[c];if(n===undefined)return false;sum+=n*w[i];}
+    var r=sum%11; return v[8]===(r===10?"X":String(r));
+  }
+
+  function verdict(cls,title,body){return '<div class="verdict '+cls+'">'+title+(body?'<small>'+body+'</small>':'')+'</div>'}
+
+  function judge(d){
+    var html="", country=(d.PlantCountry||"").toUpperCase(), aOK, wOK, tOK;
+    // Assembly
+    if(!country){aOK=null;html+=verdict("v-warn","Assembly plant: not published for this VIN","NHTSA has no plant data for this vehicle. Check the window sticker's “Final Assembly Point”, ask the dealer, or look at Box 7 on Form 1098-VLI.");}
+    else if(country.indexOf("UNITED STATES")>=0){aOK=true;html+=verdict("v-ok","✓ Final assembly in the United States",esc([d.PlantCity,d.PlantState].filter(Boolean).join(", "))+(d.PlantCompanyName?" · "+esc(d.PlantCompanyName):""));}
+    else {aOK=false;html+=verdict("v-no","✗ Assembled outside the US: "+esc(d.PlantCountry),"Vehicles with final assembly outside the United States don't qualify. "+esc([d.PlantCity,d.PlantState].filter(Boolean).join(", ")));}
+    // Weight
+    var g=d.GVWR||"", m=g.match(/Class\s*(\d)/i);
+    if(m){var c=+m[1]; if(c<=2){wOK=true;html+=verdict("v-ok","✓ Weight rule passed","GVWR "+esc(g));}
+      else if(c===3){wOK=true;html+=verdict("v-ok","✓ Weight rule very likely passed","GVWR "+esc(g)+". The limit is under 14,000 lb, so check the exact figure on the driver's door sticker if it is close.");}
+      else {wOK=false;html+=verdict("v-no","✗ Too heavy: GVWR "+esc(g),"The vehicle must have a gross vehicle weight rating under 14,000 lb.");}}
+    else {wOK=null;html+=verdict("v-warn","Weight rating: not listed","Check the GVWR on the driver's door-jamb sticker. It must be under 14,000 lb. Almost every passenger car, SUV and light pickup passes.");}
+    // Type
+    var t=(d.VehicleType||"").toUpperCase();
+    if(/TRAILER|BUS|INCOMPLETE|LOW SPEED|OFF ROAD/.test(t)){tOK=false;html+=verdict("v-no","✗ Vehicle type: "+esc(d.VehicleType),"Only cars, minivans, vans, SUVs, pickups and road motorcycles qualify.");}
+    else tOK=t?true:null;
+    // Model year hint
+    var yr=+d.ModelYear;
+    if(yr && yr<2024) html+=verdict("v-warn","Model year "+yr,"An older model year usually means the car is used. Only new vehicles qualify, so this one likely doesn't unless you bought it new after 2024.");
+    vehicleOK = (aOK===false||wOK===false||tOK===false)?false:(aOK&&wOK!==false)?true:null;
+    if(vehicleOK===true && yr && yr<2024) vehicleOK=null;
+    // Facts
+    var rows=[["Year",d.ModelYear],["Make",d.Make],["Model",[d.Model,d.Trim].filter(Boolean).join(" ")],["Body",d.BodyClass],["Vehicle type",d.VehicleType],["Plant",[d.PlantCity,d.PlantState,d.PlantCountry].filter(Boolean).join(", ")],["Plant company",d.PlantCompanyName],["GVWR",d.GVWR],["Manufacturer",d.Manufacturer]];
+    html+='<table class="facts">'+rows.filter(function(r){return r[1]}).map(function(r){return '<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td></tr>'}).join("")+'</table>';
+    html+='<p class="hint">Vehicle data from the NHTSA vPIC decoder. Keep a screenshot with your tax records.</p>';
+    return html;
+  }
+
+  async function lookup(vin){
+    var out=$("out"), btn=$("go");
+    if(!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)){out.innerHTML=verdict("v-warn","Please enter all 17 characters","VINs never use the letters I, O or Q. Those are usually the numbers 1 and 0.");return;}
+    var warn = checkDigitOK(vin)?"":verdict("v-warn","Double-check the VIN","The check digit doesn't match, which often means a typo. Results below may be for a different vehicle.");
+    btn.disabled=true; out.innerHTML='<p class="muted">Looking up '+esc(vin)+'…</p>';
+    try{
+      var r=await fetch("https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/"+vin+"?format=json");
+      var j=await r.json(); var d=j.Results&&j.Results[0];
+      if(!d||(!d.Make&&!d.ModelYear)){out.innerHTML=warn+verdict("v-warn","No match found","NHTSA couldn't decode this VIN. Check for typos, or use the window sticker.");}
+      else out.innerHTML=warn+judge(d);
+      try{history.replaceState(null,"","?vin="+vin)}catch(e){}
+    }catch(e){
+      out.innerHTML=verdict("v-warn","Couldn't reach the NHTSA decoder","Please try again in a minute. You can also use the official decoder at <a href=\"https://vpic.nhtsa.dot.gov/decoder/\" rel=\"noopener\">vpic.nhtsa.dot.gov/decoder</a> and look at the “Plant” fields.");
+    }finally{btn.disabled=false; renderChecks(); calc();}
+  }
+
+  $("vin").addEventListener("input",function(){this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,"")});
+  $("vinForm").addEventListener("submit",function(e){e.preventDefault();lookup($("vin").value.trim())});
+
+  function renderChecks(){
+    var boxes=[].slice.call(document.querySelectorAll("#checks input")), done=boxes.filter(function(b){return b.checked}).length;
+    var o=$("checksOut");
+    if(done===boxes.length&&vehicleOK===true)o.innerHTML=verdict("v-ok","✓ Everything you've told us points to a qualifying loan","Use the estimate below, and claim it on Schedule 1-A with your VIN.");
+    else if(vehicleOK===false)o.innerHTML=verdict("v-no","The vehicle itself doesn't appear to qualify","See the VIN result above.");
+    else if(done===boxes.length)o.innerHTML=verdict("v-ok","✓ Your loan meets these rules","Check the vehicle with your VIN above, and read any yellow notes there.");
+    else o.innerHTML='<p class="hint">'+(boxes.length-done)+' left. If any of these is not true, the interest doesn\'t qualify.</p>';
+  }
+  document.querySelectorAll("#checks input").forEach(function(b){b.addEventListener("change",renderChecks)});
+
+  function money(n){return "$"+Math.round(n).toLocaleString("en-US")}
+  function calc(){
+    var i=parseFloat($("interest").value), m=parseFloat($("magi").value), joint=$("status").value==="joint", br=+$("bracket").value/100, o=$("calcOut");
+    if(!(i>=0)){o.innerHTML='<p class="hint">Enter the interest you paid to see your estimate.</p>';return;}
+    var cap=10000, thr=joint?200000:100000, red=0;
+    if(m>thr) red=200*Math.ceil((m-thr)/1000);
+    var limit=Math.max(0,cap-red), ded=Math.min(i,limit), save=ded*br;
+    var h='<div class="muted">Estimated deduction</div><div class="big">'+money(ded)+'</div>';
+    h+='<p style="margin:4px 0">That could lower your federal income tax by about <b>'+money(save)+'</b> at a '+Math.round(br*100)+'% bracket.</p>';
+    var parts=[];
+    if(i>cap) parts.push("capped at $10,000");
+    if(red>0) parts.push("income phase-out cut the cap by "+money(Math.min(red,cap))+(limit===0?" (fully phased out)":""));
+    if(parts.length) h+='<p class="hint">'+parts.join("; ")+'.</p>';
+    if(vehicleOK===false) h+=verdict("v-no","Note: your VIN result says the vehicle doesn't qualify, so the real deduction would be $0.");
+    h+='<p class="hint">Rough estimate only. State taxes may differ, and some states don\'t follow this federal deduction.</p>';
+    o.innerHTML=h;
+  }
+  ["interest","magi","status","bracket"].forEach(function(id){$(id).addEventListener("input",calc)});
+  calc(); renderChecks();
+
+  var q=new URLSearchParams(location.search).get("vin");
+  if(q){q=q.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,17);$("vin").value=q;lookup(q);}
+})();
+</script>
+</body>
+</html>

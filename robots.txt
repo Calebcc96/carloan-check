@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://calebcc96.github.io/carloan-check/sitemap.xml
