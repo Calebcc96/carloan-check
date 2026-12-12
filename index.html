@@ -7,10 +7,23 @@
 <title>Car Loan Interest Deduction Checker: Was My Car Assembled in the US? (Free VIN Check)</title>
 <meta name="description" content="Free VIN check for the car loan interest deduction (up to $10,000, 2025 to 2028). See where your car had final assembly, whether it meets the weight rule, and estimate your deduction with the income phase-out.">
 <link rel="canonical" href="https://calebcc96.github.io/carloan-check/">
+<meta property="og:title" content="Does my car qualify for the car loan interest deduction?">
+<meta property="og:description" content="Free VIN check: see where your car was assembled and estimate your deduction (up to $10,000).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calebcc96.github.io/carloan-check/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%97%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script src="config.js"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Car Loan Interest Deduction Checker","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free VIN lookup that shows a vehicle's plant of manufacture and estimates the US car loan interest deduction."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I know if my car was assembled in the US for the car loan interest deduction?","acceptedAnswer":{"@type":"Answer","text":"Check the plant of manufacture shown by your VIN (for example with the NHTSA VIN decoder) or the Final Assembly Point on the window sticker. Final assembly is judged per vehicle, not per model."}},
+{"@type":"Question","name":"How much car loan interest can I deduct?","acceptedAnswer":{"@type":"Answer","text":"Up to $10,000 a year per tax return for tax years 2025 to 2028. The limit drops by $200 for each $1,000 (or part of $1,000) of modified AGI above $100,000, or $200,000 for joint filers."}},
+{"@type":"Question","name":"Can I deduct interest on a used car loan?","acceptedAnswer":{"@type":"Answer","text":"No. The vehicle's original use must start with you, so used vehicles do not qualify."}},
+{"@type":"Question","name":"Do I need to itemize to claim the car loan interest deduction?","acceptedAnswer":{"@type":"Answer","text":"No. It is claimed on Schedule 1-A of Form 1040 whether you itemize or take the standard deduction, and you must report the VIN."}}]}
 </script>
 </head>
 <body>
@@ -50,7 +63,7 @@
     <div><label for="status">Filing status</label><select id="status"><option value="single">Single, head of household, or married filing separately</option><option value="joint">Married filing jointly</option></select></div>
   </div>
   <div class="row">
-    <div><label for="magi">Modified adjusted gross income ($)</label><input id="magi" type="number" min="0" step="100" placeholder="e.g. 85000"><p class="hint">For most people this is the AGI on Form 1040.</p></div>
+    <div><label for="magi">Modified adjusted gross income ($)</label><input id="magi" type="number" min="0" step="100" placeholder="e.g. 85000"><p class="hint">Your AGI (Form 1040, line 11), plus any foreign or US-territory income you excluded. For most people it is just the AGI.</p></div>
     <div><label for="bracket">Your top tax bracket</label><select id="bracket"><option>10</option><option selected>12</option><option>22</option><option>24</option><option>32</option><option>35</option><option>37</option></select></div>
   </div>
   <div id="calcOut" style="margin-top:14px"></div>
@@ -62,7 +75,7 @@
 <ul>
   <li><b>Who:</b> anyone with a qualifying loan, whether you itemize or take the standard deduction. You claim it on Schedule 1-A of Form 1040 and must write the VIN there.</li>
   <li><b>How much:</b> the interest you paid in the year, up to <b>$10,000</b> per return (a joint return also gets $10,000 total).</li>
-  <li><b>Income limit:</b> the cap drops by $200 for every $1,000 (or part of $1,000) your income is over $100,000, or $200,000 if married filing jointly. It reaches zero at $150,000 and $250,000.</li>
+  <li><b>Income limit:</b> the cap drops by $200 for every $1,000 (or part of $1,000) your income is over $100,000, or $200,000 if married filing jointly. So it is gone completely once income is above $149,000 ($249,000 for joint filers).</li>
   <li><b>Which vehicles:</b> new cars, minivans, vans, SUVs, pickups and road motorcycles with a gross vehicle weight rating under 14,000 lb and <b>final assembly in the United States</b>.</li>
   <li><b>Which years:</b> tax years 2025 through 2028.</li>
   <li><b>Refinancing:</b> still counts if the new loan is secured by the car and isn't bigger than the balance it replaced. Cash-out amounts and rolled-in negative equity from a trade-in don't count.</li>
@@ -79,7 +92,7 @@
 <h3>Do you store my VIN?</h3>
 <p>No. Your browser sends the VIN straight to the free public decoder run by the US National Highway Traffic Safety Administration (NHTSA). This site has no server and keeps nothing. See the <a href="privacy.html">privacy note</a>.</p>
 
-<p class="note">This is a free information tool, not tax advice, and it is not affiliated with the IRS or NHTSA. Rules come from IRS guidance and final regulations published September 2026. For your own return, confirm with tax software or a tax professional. Sources: <a href="https://www.irs.gov/pub/irs-pdf/p6126.pdf" rel="noopener">IRS Publication 6126</a>, <a href="https://www.federalregister.gov/documents/2026/09/08/2026-18219/car-loan-interest-deduction" rel="noopener">Final regulations (Federal Register, Sept 8, 2026)</a>, <a href="https://vpic.nhtsa.dot.gov/decoder/" rel="noopener">NHTSA VIN decoder</a>.</p>
+<p class="note">Last reviewed December 2026. This is a free information tool, not tax advice, and it is not affiliated with the IRS or NHTSA. Rules come from IRS guidance and final regulations published September 2026. For your own return, confirm with tax software or a tax professional. Sources: <a href="https://www.irs.gov/pub/irs-pdf/p6126.pdf" rel="noopener">IRS Publication 6126</a>, <a href="https://www.federalregister.gov/documents/2026/09/08/2026-18219/car-loan-interest-deduction" rel="noopener">Final regulations (Federal Register, Sept 8, 2026)</a>, <a href="https://vpic.nhtsa.dot.gov/decoder/" rel="noopener">NHTSA VIN decoder</a>.</p>
 </main>
 <footer><div class="wrap">© <span id="year"></span> Car Loan Deduction Check · <a href="privacy.html">Privacy</a> · <a href="us-assembly.html">US assembly guide</a> · <a href="form-1098-vli.html">Form 1098-VLI explained</a><br>Not affiliated with the IRS or NHTSA. Not tax advice.</div></footer>
 
@@ -100,10 +113,14 @@
 
   function verdict(cls,title,body){return '<div class="verdict '+cls+'">'+title+(body?'<small>'+body+'</small>':'')+'</div>'}
 
-  function judge(d){
+  function judge(d,cdOK){
     var html="", country=(d.PlantCountry||"").toUpperCase(), aOK, wOK, tOK;
+    var codes=String(d.ErrorCode||"0").split(",").map(function(c){return c.trim()}).filter(function(c){return c&&c!=="0"&&c!=="1"});
+    var shaky=!cdOK||codes.length>0||!d.ModelYear;
+    if(codes.length>0||!d.ModelYear) html+=verdict("v-warn","NHTSA could only partly read this VIN","Some characters didn't match any known vehicle, so the details below may be guesses. Please re-type the VIN from your paperwork.");
     // Assembly
     if(!country){aOK=null;html+=verdict("v-warn","Assembly plant: not published for this VIN","NHTSA has no plant data for this vehicle. Check the window sticker's “Final Assembly Point”, ask the dealer, or look at Box 7 on Form 1098-VLI.");}
+    else if(country.indexOf("UNITED STATES")>=0&&shaky){aOK=null;html+=verdict("v-warn","Plant listed as United States, but not confirmed","Because the VIN didn't decode cleanly, fix the VIN first or check the window sticker. "+esc([d.PlantCity,d.PlantState].filter(Boolean).join(", ")));}
     else if(country.indexOf("UNITED STATES")>=0){aOK=true;html+=verdict("v-ok","✓ Final assembly in the United States",esc([d.PlantCity,d.PlantState].filter(Boolean).join(", "))+(d.PlantCompanyName?" · "+esc(d.PlantCompanyName):""));}
     else {aOK=false;html+=verdict("v-no","✗ Assembled outside the US: "+esc(d.PlantCountry),"Vehicles with final assembly outside the United States don't qualify. "+esc([d.PlantCity,d.PlantState].filter(Boolean).join(", ")));}
     // Weight
@@ -131,13 +148,13 @@
   async function lookup(vin){
     var out=$("out"), btn=$("go");
     if(!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)){out.innerHTML=verdict("v-warn","Please enter all 17 characters","VINs never use the letters I, O or Q. Those are usually the numbers 1 and 0.");return;}
-    var warn = checkDigitOK(vin)?"":verdict("v-warn","Double-check the VIN","The check digit doesn't match, which often means a typo. Results below may be for a different vehicle.");
+    var cdOK=checkDigitOK(vin), warn = cdOK?"":verdict("v-warn","Double-check the VIN","The check digit doesn't match, which often means a typo. Results below may be for a different vehicle.");
     btn.disabled=true; out.innerHTML='<p class="muted">Looking up '+esc(vin)+'…</p>';
     try{
       var r=await fetch("https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/"+vin+"?format=json");
       var j=await r.json(); var d=j.Results&&j.Results[0];
       if(!d||(!d.Make&&!d.ModelYear)){out.innerHTML=warn+verdict("v-warn","No match found","NHTSA couldn't decode this VIN. Check for typos, or use the window sticker.");}
-      else out.innerHTML=warn+judge(d);
+      else out.innerHTML=warn+judge(d,cdOK);
       try{history.replaceState(null,"","?vin="+vin)}catch(e){}
     }catch(e){
       out.innerHTML=verdict("v-warn","Couldn't reach the NHTSA decoder","Please try again in a minute. You can also use the official decoder at <a href=\"https://vpic.nhtsa.dot.gov/decoder/\" rel=\"noopener\">vpic.nhtsa.dot.gov/decoder</a> and look at the “Plant” fields.");
